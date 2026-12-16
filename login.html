@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | FALMEX ACADEMY</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.auth-container {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px 15px;
+}
+.auth-card {
+  width:100%;
+  max-width:440px;
+  background:#11172a;
+  border:1px solid #ffffff20;
+  border-radius:22px;
+  padding:35px;
+  box-shadow:0 20px 70px #0007;
+}
+.auth-logo {
+  text-align:center;
+  color:#9565ff;
+  font-size:26px;
+  font-weight:900;
+}
+.auth-card h1 {
+  text-align:center;
+  margin:20px 0 5px;
+}
+.subtitle {
+  text-align:center;
+  color:#a3acc2;
+  margin-bottom:30px;
+}
+.form-group {
+  margin-bottom:20px;
+}
+.form-group label {
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+}
+.form-group input {
+  width:100%;
+  padding:15px;
+  background:#080b18;
+  border:1px solid #ffffff25;
+  border-radius:9px;
+  color:white;
+  outline:none;
+}
+.form-group input:focus {
+  border-color:#9565ff;
+}
+.auth-submit {
+  width:100%;
+  padding:15px;
+  background:linear-gradient(110deg,#8152ef,#a879ff);
+  border:none;
+  border-radius:9px;
+  color:white;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+.auth-footer {
+  text-align:center;
+  color:#a3acc2;
+  font-size:13px;
+  margin-top:22px;
+}
+.auth-footer a {
+  color:#42d9ff;
+}
+</style>
+</head>
+<body>
+
+<div class="auth-container">
+<div class="auth-card">
+
+<div class="auth-logo">FALMEX ACADEMY</div>
+
+<h1>Welcome Back!</h1>
+<p class="subtitle">Continue your learning journey.</p>
+
+<form id="loginForm">
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+</div>
+
+<button type="submit" class="auth-submit">
+Login to Your Account →
+</button>
+
+</form>
+
+<div class="auth-footer">
+Don't have an account?
+<a href="register.html">Register here</a>
+</div>
+
+<div class="auth-footer">
+<a href="index.html">← Back to Home</a>
+</div>
+
+</div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

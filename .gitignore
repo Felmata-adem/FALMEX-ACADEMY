@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+node_modules/
+
+# Local backups and temporary files
+*.backup
+*.backup-*
+*.before-cleanup
+*.jscd

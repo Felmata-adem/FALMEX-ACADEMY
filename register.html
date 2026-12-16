@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | FALMEX ACADEMY</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  background: #11172a;
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 20px 70px #0007;
+}
+.auth-card h1 {
+  text-align: center;
+  margin: 15px 0 5px;
+}
+.auth-card .subtitle {
+  color: #a3acc2;
+  text-align: center;
+  margin-bottom: 25px;
+}
+.form-group {
+  margin-bottom: 17px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  color: #d5d9e8;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ffffff25;
+  border-radius: 9px;
+  background: #080b18;
+  color: white;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #9565ff;
+}
+.auth-submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(110deg,#8152ef,#a879ff);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.auth-footer {
+  text-align: center;
+  margin-top: 22px;
+  color: #a3acc2;
+  font-size: 13px;
+}
+.auth-footer a {
+  color: #42d9ff;
+}
+.auth-logo {
+  text-align: center;
+  color: #9565ff;
+  font-size: 25px;
+  font-weight: 900;
+}
+.form-note {
+  font-size: 11px;
+  color: #a3acc2;
+  margin-top: 15px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="auth-container">
+<div class="auth-card">
+
+<div class="auth-logo">FALMEX ACADEMY</div>
+
+<h1>Create Account</h1>
+<p class="subtitle">Start your learning journey today.</p>
+
+<form id="registerForm">
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="fullName" placeholder="Enter your full name" required>
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Create password" minlength="8" required>
+</div>
+
+<div class="form-group">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" placeholder="Confirm password" required>
+</div>
+
+<div class="form-group">
+<label>University</label>
+<input type="text" id="university" value="Haramaya University" required>
+</div>
+
+<div class="form-group">
+<label>Department</label>
+<select id="department" required>
+<option value="Natural Resources Management">Natural Resources Management (NRM)</option>
+<option value="Other">Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Academic Year</label>
+<select id="academicYear" required>
+<option value="">Select your year</option>
+<option value="First Year">First Year</option>
+<option value="Second Year">Second Year</option>
+<option value="Third Year">Third Year</option>
+<option value="Fourth Year">Fourth Year</option>
+<option value="Other">Other</option>
+</select>
+</div>
+
+<button type="submit" class="auth-submit">
+Create My Account →
+</button>
+
+<p class="form-note">
+By registering, you agree to use this platform responsibly.
+</p>
+
+</form>
+
+<div class="auth-footer">
+Already have an account?
+<a href="login.html">Login here</a>
+</div>
+
+<div class="auth-footer">
+<a href="index.html">← Back to Home</a>
+</div>
+
+</div>
+</div>
+
+<script type="module" src="js/register.js"></script>
+</body>
+</html>

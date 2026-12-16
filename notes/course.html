@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <title>Course Notes | FALMEX ACADEMY</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      background: #080d1c;
+      color: #f3f5ff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+    .notes-layout {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+    .notes-header {
+      padding: 24px;
+      background: linear-gradient(135deg,#171d42,#24205b);
+      border: 1px solid #343b70;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+    .notes-header h1 { color: #7ee7ff; }
+    .notes-header p { color: #c5cce5; }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+    }
+    .chapter-panel, .content-panel {
+      background: #111a30;
+      border: 1px solid #263553;
+      border-radius: 15px;
+      padding: 18px;
+      min-width: 0;
+    }
+    .chapter-panel button {
+      width: 100%;
+      display: block;
+      text-align: left;
+      padding: 13px;
+      margin: 8px 0;
+      border: 1px solid #334363;
+      border-radius: 9px;
+      background: #17233d;
+      color: white;
+      cursor: pointer;
+    }
+    .chapter-panel button.active {
+      background: #164c69;
+      border-color: #58dfff;
+    }
+    .content-panel h2 { color: #70e2ff; }
+    .content-panel h3 { color: #b7a5ff; margin-top: 25px; }
+    .content-panel p, .content-panel li {
+      color: #d5dcef;
+      line-height: 1.8;
+    }
+    .content-panel li { margin-bottom: 7px; }
+    .content-panel .note-box {
+      background: #192944;
+      border-left: 4px solid #55d9f5;
+      padding: 12px;
+      border-radius: 7px;
+      margin: 15px 0;
+    }
+    .back-link {
+      display: inline-block;
+      color: #77e5ff;
+      margin-bottom: 15px;
+      text-decoration: none;
+    }
+    @media(max-width:700px) {
+      .notes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="notes-layout">
+    <a class="back-link" href="index.html">← Back to Notes Library</a>
+
+    <header class="notes-header">
+      <h1 id="courseTitle">FALMEX ACADEMY</h1>
+      <p id="courseDescription">Complete chapter-by-chapter study notes.</p>
+      <p id="courseCode"></p>
+    </header>
+
+    <section class="notes-grid">
+      <aside class="chapter-panel">
+        <h2>Chapters</h2>
+        <div id="chapterList">Loading chapters...</div>
+      </aside>
+
+      <article class="content-panel">
+        <div id="notesContent">
+          <h2>Welcome to FALMEX ACADEMY</h2>
+          <p>Select a chapter to start learning.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../js/notes-data.js"></script>
+  <script src="../js/microbiology-ch1-expanded.js"></script>
+  <script src="../js/microbiology-ch2-expanded.js"></script>
+  <script src="../js/microbiology-ch3-expanded.js"></script>
+  <script src="../js/microbiology-ch4-expanded.js"></script>
+  <script src="../js/microbiology-ch5-expanded.js"></script>
+  <script src="../js/microbiology-ch6-expanded.js"></script>
+  <script src="../js/microbiology-ch7-expanded.js"></script>
+  <script src="../js/soil-ch1-deep.js"></script>
+  <script src="../js/soil-ch2-deep.js"></script>
+  <script src="../js/soil-ch3-deep.js"></script>
+  <script src="../js/soil-ch4-deep.js"></script>
+  <script src="../js/soil-ch5-deep.js"></script>
+  <script src="../js/soil-ch6-deep.js"></script>
+  <script src="../js/soil-ch7-deep.js"></script>
+  <script src="../js/soil-ch8-deep.js"></script>
+  <script src="../js/ecology-all-deep.js"></script>
+  <script src="../js/ecology-ch1-expanded.js"></script>
+  <script src="../js/ecology-ch2-expanded.js"></script>
+  <script src="../js/ecology-ch3-expanded.js"></script>
+  <script src="../js/ecology-ch4-expanded.js"></script>
+  <script src="../js/ecology-ch5-expanded.js"></script>
+  <script src="../js/ecology-ch6-expanded.js"></script>
+  <script src="../js/ecology-ch7-expanded.js"></script>
+  <script src="../js/ecology-ch8-expanded.js"></script>
+  <script src="../js/ecology-ch9-expanded.js"></script>
+  <script src="../js/environmental-science-all-deep.js"></script>
+  <script src="../js/environmental-science-ch1-ultra.js"></script>
+  <script src="../js/environmental-science-ch2-ultra.js"></script>
+  <script src="../js/environmental-science-ch3-ultra.js"></script>
+  <script src="../js/environmental-science-ch4-ultra.js"></script>
+  <script src="../js/environmental-science-ch5-ultra.js"></script>
+  <script src="../js/environmental-science-ch6-ultra.js"></script>
+  <script src="../js/environmental-science-ch7-ultra.js"></script>
+  <script src="../js/inclusiveness-structure.js"></script>
+  <script src="../js/inclusiveness-ch1-deep.js"></script>
+  <script src="../js/inclusiveness-ch2-deep.js"></script>
+  <script src="../js/inclusiveness-ch3-deep.js"></script>
+  <script src="../js/inclusiveness-ch4-deep.js"></script>
+  <script src="../js/inclusiveness-ch5-deep.js"></script>
+  <script src="../js/inclusiveness-ch6-deep.js"></script>
+  <script src="../js/inclusiveness-ch7-deep.js"></script>
+  <script src="../js/inclusiveness-ch8-deep.js"></script>
+  <script src="../js/notes-app.js"></script>
+</body>
+</html>
