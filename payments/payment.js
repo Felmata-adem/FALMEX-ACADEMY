@@ -7,126 +7,146 @@ import {
 import {
   addDoc,
   collection,
-  serverTimestamp
+  serverTimestamp,
+  doc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-const accounts = {
-  cbe: {
-    name: "Commercial Bank of Ethiopia",
-    number: "1000723833926",
-    owner: "FELMAT-ADEM-AHMED"
-  },
-  telebirr: {
-    name: "Telebirr",
-    number: "0986993877",
-    owner: "FELMETA"
-  },
-  ebirr: {
-    name: "E-Birr",
-    number: "098693877",
-    owner: "FELMAT-ADEM"
-  },
-  coop: {
-    name: "Cooperative Bank of Oromia",
-    number: "1051900054995",
-    owner: "FELMAT-ADEM-AHMED"
-  }
-};
-
-const method = document.getElementById("paymentMethod");
-const details = document.getElementById("accountDetails");
-const form = document.getElementById("paymentForm");
+const paymentForm = document.getElementById("paymentForm");
 const transactionInput = document.getElementById("transactionId");
+const paymentMethod = document.getElementById("paymentMethod");
 const submitButton = document.getElementById("submitPayment");
-const message = document.getElementById("paymentMessage");
+const paymentMessage = document.getElementById("paymentMessage");
 
 let currentUser = null;
+let accountVerified = false;
 
-function showMessage(text, type) {
-  message.textContent = text;
-  message.className = type;
+function showMessage(message, type) {
+  paymentMessage.textContent = message;
+  paymentMessage.className = type;
 }
 
-method.addEventListener("change", () => {
-  const account = accounts[method.value];
+function setPaymentEnabled(enabled) {
+  submitButton.disabled = !enabled;
+}
 
-  details.innerHTML = `
-    <strong>${account.name}</strong>
-    <div class="account-number">${account.number}</div>
-    <div>Account Name: ${account.owner}</div>
-  `;
-});
+setPaymentEnabled(false);
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
+  currentUser = null;
+  accountVerified = false;
+  setPaymentEnabled(false);
+
   if (!user) {
-    currentUser = null;
-    showMessage("Please log in before submitting a payment.", "error");
-    submitButton.disabled = true;
+    showMessage("Please log in to continue.", "error");
+
     setTimeout(() => {
-      window.location.href = "../login.html";
-    }, 1800);
+      window.location.replace("../login.html");
+    }, 1500);
+
     return;
   }
 
-  currentUser = user;
-  submitButton.disabled = false;
+  try {
+    const profileRef = doc(db, "users", user.uid);
+    const profileSnap = await getDoc(profileRef);
+
+    if (!profileSnap.exists()) {
+      showMessage("Your account profile was not found.", "error");
+      return;
+    }
+
+    const profile = profileSnap.data();
+
+    if (profile.role === "admin") {
+      window.location.replace("../admin/index.html");
+      return;
+    }
+
+    const accessRef = doc(
+      db,
+      "users",
+      user.uid,
+      "courseAccess",
+      "all_courses"
+    );
+
+    const accessSnap = await getDoc(accessRef);
+
+    if (accessSnap.exists()) {
+      showMessage("Your seven courses are already unlocked.", "success");
+
+      setTimeout(() => {
+        window.location.replace("../courses/index.html");
+      }, 1500);
+
+      return;
+    }
+
+    currentUser = user;
+    accountVerified = true;
+    setPaymentEnabled(true);
+
+  } catch (error) {
+    console.error("Account verification error:", error);
+    showMessage("Unable to verify your account. Please try again.", "error");
+  }
 });
 
-form.addEventListener("submit", async (event) => {
+paymentForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (!currentUser) {
-    showMessage("Please log in before submitting your payment.", "error");
+  if (!currentUser || !accountVerified) {
+    showMessage("Your account has not been verified.", "error");
     return;
   }
 
   const transactionId = transactionInput.value.trim();
-  const paymentMethod = method.value;
+  const method = paymentMethod.value;
 
-  if (transactionId.length < 4 || transactionId.length > 100) {
+  if (transactionId.length < 4) {
     showMessage("Enter a valid transaction reference.", "error");
     return;
   }
 
-  submitButton.disabled = true;
+  setPaymentEnabled(false);
   submitButton.textContent = "Submitting...";
 
   try {
-    await addDoc(collection(db, "payments"), {
+    const paymentRef = collection(db, "payments");
+
+    await addDoc(paymentRef, {
       uid: currentUser.uid,
-      email: currentUser.email,
-      packageId: "all_courses",
-      packageTitle: "All 7 Courses - Lifetime Access",
-      amountETB: 100,
-      currency: "ETB",
-      paymentMethod,
-      transactionId,
+      email: currentUser.email || "",
+      fullName: "",
+      transactionId: transactionId,
+      paymentMethod: method,
+      amount: 100,
       status: "pending",
+      package: "all_courses",
       createdAt: serverTimestamp()
     });
 
     showMessage(
-      "Payment request submitted successfully. Status: PENDING. Your courses will unlock after administrator verification and approval.",
+      "Payment submitted successfully. Your request is PENDING administrator verification.",
       "success"
     );
 
-    form.reset();
-    method.value = "cbe";
-    details.innerHTML = `
-      <strong>Commercial Bank of Ethiopia</strong>
-      <div class="account-number">1000723833926</div>
-      <div>Account Name: FELMAT-ADEM-AHMED</div>
-    `;
+    paymentForm.reset();
 
   } catch (error) {
     console.error("Payment submission error:", error);
 
     showMessage(
-      "Payment submission failed. Please check your connection or contact the administrator.",
+      "Payment submission failed. Please try again.",
       "error"
     );
+
   } finally {
-    submitButton.disabled = false;
     submitButton.textContent = "Submit Payment for Verification";
+
+    if (currentUser && accountVerified) {
+      setPaymentEnabled(true);
+    }
   }
 });
