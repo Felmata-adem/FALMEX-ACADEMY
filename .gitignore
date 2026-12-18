@@ -9,3 +9,11 @@ node_modules/
 *.backup-*
 *.before-cleanup
 *.jscd
+
+# FALMEX local backups
+backups/
+*.backup
+*.before-cleanup
+*.password-backup
+*.account-backup
+*inclusiveness-backup

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | FALMEX ACADEMY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 50px;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #f4f6ff;
+    }
+    .container { max-width: 1100px; margin: auto; }
+    header { padding: 20px 0; }
+    h1 { color: #7ee7ff; }
+    .muted { color: #aebbd2; line-height: 1.6; }
+    .card {
+      background: #151d32;
+      border: 1px solid #293650;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: #0e1729;
+      padding: 16px;
+      border-radius: 10px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 27px;
+      color: #55e6a5;
+      margin-top: 8px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #34415a;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th { color: #7ee7ff; }
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #493a1d;
+      color: #ffd27a;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    button {
+      border: 0;
+      padding: 10px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 3px;
+    }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .approve { background: #55e6a5; color: #071426; }
+    .reject { background: #ff7185; color: #260810; }
+    .refresh { background: #263b5b; color: white; }
+    #message {
+      padding: 12px;
+      border-radius: 9px;
+      margin: 12px 0;
+      display: none;
+      line-height: 1.5;
+    }
+    .success { display: block !important; background: #123b30; color: #8ff0c4; }
+    .error { display: block !important; background: #491f2a; color: #ffb5c0; }
+    .empty { text-align: center; padding: 30px; color: #aebbd2; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>FALMEX ACADEMY</h1>
+      <h2>Admin Dashboard</h2>
+      <p class="muted">Review student payment requests and manage course access.</p>
+      <p id="adminEmail" class="muted">Checking administrator account...</p>
+    </header>
+
+    <section class="card">
+      <div class="stats">
+        <div class="stat">Pending Requests<strong id="pendingCount">0</strong></div>
+        <div class="stat">Total Requests<strong id="totalCount">0</strong></div>
+      </div>
+      <button class="refresh" id="refreshButton">Refresh Payments</button>
+      <div id="message" role="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Pending Payment Requests</h2>
+      <p class="muted">
+        Verify each transaction in the relevant bank or payment account
+        before approving it.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Payment Method</th>
+              <th>Amount</th>
+              <th>Transaction ID</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="paymentsTable">
+            <tr><td colspan="7" class="empty">Loading payment requests...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

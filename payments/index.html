@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | FALMEX ACADEMY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 15px 50px;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #f4f6ff;
+    }
+    .container { max-width: 620px; margin: auto; }
+    .back { color: #7ee7ff; text-decoration: none; }
+    header { text-align: center; padding: 25px 0; }
+    header h1 { color: #7ee7ff; margin-bottom: 8px; }
+    .card {
+      background: #151d32;
+      border: 1px solid #293650;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .price {
+      text-align: center;
+      font-size: 38px;
+      font-weight: bold;
+      color: #55e6a5;
+      margin: 15px 0;
+    }
+    .muted { color: #aebbd2; font-size: 14px; line-height: 1.6; }
+    .course-list { padding-left: 22px; line-height: 1.9; }
+    label { display: block; margin: 16px 0 7px; font-weight: bold; }
+    select, input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #40506d;
+      border-radius: 10px;
+      background: #0e1729;
+      color: white;
+      font-size: 15px;
+    }
+    .account {
+      background: #0e1729;
+      border: 1px solid #344663;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+    .account strong { color: #7ee7ff; }
+    .account-number {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #55e6a5;
+      color: #071426;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 18px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .notice {
+      color: #ffd27a;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #paymentMessage {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 9px;
+      line-height: 1.5;
+      display: none;
+    }
+    .success { display: block !important; background: #123b30; color: #8ff0c4; }
+    .error { display: block !important; background: #491f2a; color: #ffb5c0; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="back" href="../index.html">← Back to Home</a>
+
+    <header>
+      <h1>FALMEX ACADEMY</h1>
+      <p class="muted">One payment. All seven courses. Lifetime access.</p>
+    </header>
+
+    <section class="card">
+      <h2>All Courses Package</h2>
+      <div class="price">100 ETB</div>
+      <p class="muted">
+        Pay once and get permanent access to all seven courses after
+        your payment has been verified and approved by the administrator.
+      </p>
+      <ol class="course-list">
+        <li>Introductory Soils</li>
+        <li>Introduction to Ecology</li>
+        <li>General Microbiology</li>
+        <li>Inclusiveness</li>
+        <li>Principles of Environmental Sciences</li>
+        <li>Introduction to Statistics</li>
+        <li>Computer Science and Its Application</li>
+      </ol>
+      <p class="notice">You do not need to pay separately for each course.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Choose Payment Method</h2>
+
+      <label for="paymentMethod">Payment method</label>
+      <select id="paymentMethod" required>
+        <option value="cbe">Commercial Bank of Ethiopia (CBE)</option>
+        <option value="telebirr">Telebirr</option>
+        <option value="ebirr">E-Birr</option>
+        <option value="coop">Cooperative Bank of Oromia</option>
+      </select>
+
+      <div class="account" id="accountDetails">
+        <strong>Commercial Bank of Ethiopia</strong>
+        <div class="account-number">1000723833926</div>
+        <div>Account Name: FELMAT-ADEM-AHMED</div>
+      </div>
+      <p class="notice">
+        Carefully check the account name and number before transferring
+        exactly 100 ETB.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Submit Payment Transaction</h2>
+
+      <form id="paymentForm">
+        <label for="transactionId">Transaction ID / Reference</label>
+        <input
+          id="transactionId"
+          type="text"
+          minlength="4"
+          maxlength="100"
+          placeholder="Enter your payment transaction ID"
+          required
+        >
+
+        <label for="amount">Amount (ETB)</label>
+        <input id="amount" type="number" value="100" readonly>
+
+        <button id="submitPayment" type="submit">
+          Submit Payment for Verification
+        </button>
+      </form>
+
+      <div id="paymentMessage" role="status"></div>
+
+      <p class="notice">
+        Your request will first have PENDING status. The administrator
+        must manually verify your transaction. Your seven courses will
+        unlock only after approval.
+      </p>
+      <p class="muted">
+        Do not submit a transaction ID unless you have actually paid.
+        Keep your transaction reference for future verification.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="payment.js"></script>
+</body>
+</html>
