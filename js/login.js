@@ -1,9 +1,14 @@
-import { auth } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const loginForm = document.getElementById("loginForm");
 const forgotPassword = document.getElementById("forgotPassword");
@@ -19,10 +24,39 @@ loginForm.addEventListener("submit", async (event) => {
   button.textContent = "Signing in...";
 
   try {
-    await signInWithEmailAndPassword(auth, email, password);
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
-    alert("Login successful! Welcome to FALMEX ACADEMY.");
-    window.location.href = "payments/index.html";
+    const user = credential.user;
+
+    const profileSnap = await getDoc(
+      doc(db, "users", user.uid)
+    );
+
+    if (!profileSnap.exists()) {
+      throw new Error("Account profile not found.");
+    }
+
+    const profile = profileSnap.data();
+
+    if (profile.role === "admin") {
+      window.location.replace("admin/index.html");
+      return;
+    }
+
+    const accessSnap = await getDoc(
+      doc(db, "users", user.uid, "courseAccess", "all_courses")
+    );
+
+    if (accessSnap.exists()) {
+      window.location.replace("courses/index.html");
+      return;
+    }
+
+    window.location.replace("payments/index.html");
 
   } catch (error) {
     console.error("Login error:", error);
@@ -35,7 +69,7 @@ loginForm.addEventListener("submit", async (event) => {
       "auth/too-many-requests": "Too many attempts. Please try again later."
     };
 
-    alert(messages[error.code] || "Login failed. Please try again.");
+    alert(messages[error.code] || error.message || "Login failed.");
 
     button.disabled = false;
     button.textContent = "Login to Your Account →";
@@ -55,7 +89,6 @@ forgotPassword.addEventListener("click", async (event) => {
 
   try {
     await sendPasswordResetEmail(auth, email);
-
     alert("Password reset email sent. Check your inbox and spam folder.");
 
   } catch (error) {
