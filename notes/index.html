@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,99 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Study Notes | FALMEX ACADEMY</title>
 <link rel="stylesheet" href="../css/style.css">
+
 <style>
-.notes-library {
-  width:min(100% - 30px,1000px);
-  margin:35px auto;
+*{box-sizing:border-box}
+body{background:#0b1020;color:#eef0ff}
+.notes-library{width:min(100% - 28px,1100px);margin:35px auto 60px}
+.notes-hero{
+padding:35px 28px;border-radius:22px;
+background:linear-gradient(135deg,#171b43,#39246b,#243b70);
+border:1px solid #484477;margin-bottom:30px
 }
-.notes-hero {
-  padding:28px;
-  border-radius:18px;
-  background:linear-gradient(135deg,#171b43,#39246b);
-  margin-bottom:25px;
+.notes-hero p{color:#d5d7f3;line-height:1.7}
+.notes-hero h1{font-size:clamp(28px,5vw,42px);margin:12px 0}
+.library-heading{margin:28px 0 18px}
+.library-heading p{color:#aeb6d4}
+.notes-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:17px
 }
-.notes-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
+.note-card{
+display:block;text-decoration:none;color:inherit;
+background:#151c35;border:1px solid #303b60;
+padding:23px;border-radius:17px;transition:.25s
 }
-.note-card {
-  display:block;
-  text-decoration:none;
-  color:inherit;
-  background:#171b35;
-  border:1px solid #34375c;
-  padding:22px;
-  border-radius:15px;
-  transition:.3s;
-}
-.note-card:hover {
-  transform:translateY(-5px);
-  border-color:#9b8aff;
-}
-.note-card h3 {color:#a99aff;}
-.note-card p {color:#c5c9e0;line-height:1.6;}
-.note-status {color:#68d9ff;font-size:12px;}
+.note-card:hover{transform:translateY(-5px);border-color:#a18cff;background:#1b2342}
+.note-card h3{color:#b8a8ff;margin:0 0 12px}
+.note-card p{color:#c3cbe0;line-height:1.6;min-height:50px}
+.note-status{color:#70dcff;font-size:12px;font-weight:700}
+.open-label{display:block;color:#b8a8ff;margin-top:15px;font-size:13px}
+.library-footer{text-align:center;color:#8993b3;margin-top:35px;font-size:13px}
 </style>
 </head>
+
 <body>
 <main class="notes-library">
 
 <header class="notes-hero">
-<p>FALMEX ACADEMY • DIGITAL LIBRARY</p>
+<p>FALMEX ACADEMY • DIGITAL LEARNING LIBRARY</p>
 <h1>📝 Study Notes</h1>
-<p>All your university course notes in one place.</p>
-<p>Learn More. Think Deeper. Achieve Greater.</p>
+<p>Explore your university courses, study detailed chapters, review important concepts and strengthen your academic knowledge.</p>
+<p><strong>Learn More. Think Deeper. Achieve Greater.</strong></p>
 </header>
 
+<section class="library-heading">
 <h2>Second Year Courses</h2>
-<p>Select a course to access its study materials.</p>
+<p>Select a course to open its chapters and detailed study notes.</p>
+</section>
 
 <div class="notes-grid">
 
-<a class="note-card" href="../courses/notes.html">
+<a class="note-card" href="course.html?course=soil">
 <h3>🌱 Introductory Soils</h3>
-<p>NaRM211 • Soil science and soil properties.</p>
-<span class="note-status">Chapter 1 Available</span>
+<p>NaRM211 • Soil formation, physical and chemical properties, soil classification and soil management.</p>
+<span class="note-status">8 Chapters • Study Notes</span>
+<span class="open-label">Open Study Notes →</span>
 </a>
 
-<a class="note-card" href="../courses/course.html?course=ecology">
+<a class="note-card" href="course.html?course=ecology">
 <h3>🌍 Introduction to Ecology</h3>
-<p>NaRM221 • Organisms and their environment.</p>
-<span class="note-status">Notes coming soon</span>
+<p>NaRM221 • Organisms, populations, communities, ecosystems and ecological processes.</p>
+<span class="note-status">9 Chapters • Study Notes</span>
+<span class="open-label">Open Study Notes →</span>
 </a>
 
-<a class="note-card" href="../courses/course.html?course=microbiology">
+<a class="note-card" href="course.html?course=microbiology">
 <h3>🦠 General Microbiology</h3>
-<p>NaRM231 • Microorganisms and their applications.</p>
-<span class="note-status">Notes coming soon</span>
+<p>NaRM231 • Microbial structure, classification, growth, metabolism and applications.</p>
+<span class="note-status">7 Chapters • Study Notes</span>
+<span class="open-label">Open Study Notes →</span>
 </a>
 
-<a class="note-card" href="../courses/course.html?course=inclusiveness">
+<a class="note-card" href="course.html?course=inclusiveness">
 <h3>🤝 Inclusiveness</h3>
-<p>SNIE241 • Diversity, equity and accessibility.</p>
-<span class="note-status">Notes coming soon</span>
+<p>SNIE241 • Diversity, inclusion, equity, accessibility and inclusive education.</p>
+<span class="note-status">8 Chapters • Study Notes</span>
+<span class="open-label">Open Study Notes →</span>
 </a>
 
-<a class="note-card" href="../courses/course.html?course=environment">
-<h3>🌳 Environmental Sciences</h3>
-<p>NaRM251 • Environment and sustainability.</p>
-<span class="note-status">Notes coming soon</span>
+<a class="note-card" href="course.html?course=environment">
+<h3>🌳 Principles of Environmental Sciences</h3>
+<p>NaRM251 • Earth systems, environmental resources, pollution and sustainability.</p>
+<span class="note-status">7 Chapters • Study Notes</span>
+<span class="open-label">Open Study Notes →</span>
 </a>
 
-<a class="note-card" href="../courses/course.html?course=statistics">
+<a class="note-card" href="course.html?course=statistics">
 <h3>📊 Introduction to Statistics</h3>
-<p>Stat261 • Data analysis and interpretation.</p>
-<span class="note-status">Notes coming soon</span>
+<p>Stat261 • Statistical concepts, data presentation, analysis and interpretation.</p>
+<span class="note-status">7 Chapters • Study Notes</span>
+<span class="open-label">Open Study Notes →</span>
 </a>
 
-<a class="note-card" href="../courses/course.html?course=computer">
-<h3>💻 Computer Science</h3>
-<p>Comp271 • Computer skills and applications.</p>
-<span class="note-status">Notes coming soon</span>
+<a class="note-card" href="course.html?course=computer">
+<h3>💻 Computer Science and Its Applications</h3>
+<p>Comp271 • Computer systems, hardware, software, networks and digital applications.</p>
+<span class="note-status">5 Chapters • Study Notes</span>
+<span class="open-label">Open Study Notes →</span>
 </a>
 
 </div>
+
+<footer class="library-footer">
+<p>FALMEX ACADEMY • Your Digital University Study Library</p>
+</footer>
+
 </main>
 </body>
 </html>
