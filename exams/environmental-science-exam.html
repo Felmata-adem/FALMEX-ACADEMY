@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>FALMEX ACADEMY | Environmental Science Final Exam</title>
+<link rel="stylesheet" href="../css/exam.css">
+</head>
+<body>
+<header class="exam-header">
+<a href="../notes/course.html?course=environment" class="back-link">← Back to Notes</a>
+<div class="brand">FALMEX <span>ACADEMY</span></div>
+<p>PRINCIPLES OF ENVIRONMENTAL SCIENCES | NaRM251</p>
+</header>
+
+<main class="exam-container">
+
+<section class="welcome-card" id="welcomeScreen">
+<div class="exam-icon">🌍</div>
+<h1>Environmental Science Final Examination</h1>
+<p>Test your understanding of all seven chapters of Environmental Science.</p>
+
+<div class="exam-info">
+<div><strong>7</strong><span>Chapters</span></div>
+<div><strong>50</strong><span>Questions</span></div>
+<div><strong>Auto</strong><span>Scoring</span></div>
+</div>
+
+<label for="chapterSelect">Examination scope</label>
+<select id="chapterSelect">
+<option value="all">All Chapters</option>
+<option value="1">Chapter 1</option>
+<option value="2">Chapter 2</option>
+<option value="3">Chapter 3</option>
+<option value="4">Chapter 4</option>
+<option value="5">Chapter 5</option>
+<option value="6">Chapter 6</option>
+<option value="7">Chapter 7</option>
+</select>
+
+<label for="difficultySelect">Difficulty level</label>
+<select id="difficultySelect">
+<option value="all">Mixed Difficulty</option>
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Advanced</option>
+</select>
+
+<label for="questionCount">Number of questions</label>
+<select id="questionCount">
+<option value="10">10 Questions</option>
+<option value="20">20 Questions</option>
+<option value="30">30 Questions</option>
+<option value="50" selected>50 Questions</option>
+<option value="all">All Available Questions</option>
+</select>
+
+<button id="startExam" class="primary-btn">START EXAMINATION</button>
+</section>
+
+<section id="examScreen" class="exam-card hidden">
+<div class="exam-top">
+<span id="questionCounter">Question 1</span>
+<span id="timer">120:00</span>
+</div>
+<div class="progress-track"><div id="progressBar"></div></div>
+<div id="questionArea"></div>
+<div class="exam-navigation">
+<button id="previousBtn" class="secondary-btn">Previous</button>
+<button id="nextBtn" class="primary-btn">Next</button>
+<button id="submitBtn" class="submit-btn hidden">Submit Exam</button>
+</div>
+</section>
+
+<section id="resultScreen" class="result-card hidden">
+<h1>Examination Result</h1>
+<div id="scoreDisplay"></div>
+<div id="resultDetails"></div>
+<div id="answerReview"></div>
+<button id="retryBtn" class="primary-btn">Take Another Exam</button>
+</section>
+
+</main>
+
+<footer>
+<p>FALMEX ACADEMY · Learn deeply. Think scientifically. Succeed.</p>
+</footer>
+
+<script src="../js/environmental-science-exam.js"></script>
+<script src="../js/environmental-science-exam-engine.js"></script>
+</body>
+</html>

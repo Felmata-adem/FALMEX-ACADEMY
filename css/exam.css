@@ -359,3 +359,120 @@ footer {
     font-size: 18px;
   }
 }
+
+/* Environmental Science Exam - Additional Styles */
+
+.hidden {
+  display: none !important;
+}
+
+.question-content {
+  margin-top: 15px;
+}
+
+.question-number {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.options-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: #0b1c30;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.option-item:hover,
+.option-item.selected {
+  border-color: var(--primary);
+  background: rgba(25,198,164,.12);
+}
+
+.option-item input {
+  margin-top: 5px;
+  accent-color: var(--primary);
+}
+
+.final-score {
+  text-align: center;
+  padding: 25px;
+  margin: 20px 0;
+  background: var(--surface-light);
+  border-radius: 15px;
+}
+
+.final-score strong {
+  display: block;
+  color: var(--primary);
+  font-size: 42px;
+}
+
+.review-item {
+  padding: 18px;
+  margin: 14px 0;
+  background: #0b1c30;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.review-item h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.review-item p {
+  margin: 8px 0;
+  color: var(--muted);
+}
+
+.review-status.correct {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.review-status.incorrect {
+  color: var(--danger);
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .welcome-card,
+  .exam-card,
+  .result-card {
+    padding: 18px;
+  }
+
+  .exam-info {
+    gap: 6px;
+  }
+
+  .exam-info div {
+    padding: 12px 5px;
+  }
+
+  .exam-navigation {
+    flex-wrap: wrap;
+  }
+
+  .exam-navigation button {
+    flex: 1;
+  }
+
+  #questionArea h2 {
+    font-size: 18px;
+  }
+}
+
