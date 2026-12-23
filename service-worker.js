@@ -1,8 +1,9 @@
-const CACHE_NAME = "falmex-academy-v2";
+const CACHE_NAME = "falmex-academy-v3";
 
 const APP_FILES = [
   "./",
   "./index.html",
+  "./exams/index.html",
   "./manifest.json",
   "./css/style.css",
   "./assets/icons/icon-192.png",

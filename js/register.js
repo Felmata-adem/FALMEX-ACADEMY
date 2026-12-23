@@ -70,7 +70,7 @@ form.addEventListener("submit", async (event) => {
 
     alert("Account created successfully! Welcome to FALMEX ACADEMY.");
 
-    window.location.href = "payments/index.html";
+    window.location.href = "courses/index.html";
 
   } catch (error) {
     console.error("Registration error:", error);

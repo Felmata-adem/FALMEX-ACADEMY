@@ -32,31 +32,20 @@ loginForm.addEventListener("submit", async (event) => {
 
     const user = credential.user;
 
-    const profileSnap = await getDoc(
-      doc(db, "users", user.uid)
-    );
+    // Admin dashboard remains available.
+    // Student course access does not depend on payment approval.
+    try {
+      const profileSnap = await getDoc(doc(db, "users", user.uid));
 
-    if (!profileSnap.exists()) {
-      throw new Error("Account profile not found.");
+      if (profileSnap.exists() && profileSnap.data().role === "admin") {
+        window.location.replace("admin/index.html");
+        return;
+      }
+    } catch (profileError) {
+      console.warn("Optional profile check:", profileError);
     }
 
-    const profile = profileSnap.data();
-
-    if (profile.role === "admin") {
-      window.location.replace("admin/index.html");
-      return;
-    }
-
-    const accessSnap = await getDoc(
-      doc(db, "users", user.uid, "courseAccess", "all_courses")
-    );
-
-    if (accessSnap.exists()) {
-      window.location.replace("courses/index.html");
-      return;
-    }
-
-    window.location.replace("payments/index.html");
+    window.location.replace("courses/index.html");
 
   } catch (error) {
     console.error("Login error:", error);
@@ -90,7 +79,6 @@ forgotPassword.addEventListener("click", async (event) => {
   try {
     await sendPasswordResetEmail(auth, email);
     alert("Password reset email sent. Check your inbox and spam folder.");
-
   } catch (error) {
     console.error("Password reset error:", error);
 

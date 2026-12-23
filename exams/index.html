@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>Exam Library | FALMEX ACADEMY</title>
+  <link rel="stylesheet" href="../css/exam.css">
+
+  <style>
+    .library-container {
+      width: min(1000px, 92%);
+      margin: 35px auto;
+      padding-bottom: 40px;
+    }
+
+    .library-intro {
+      color: var(--muted);
+      margin: 10px 0 25px;
+      line-height: 1.7;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      min-height: 205px;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .course-number {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .exam-card h2 {
+      color: var(--primary);
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
+
+    .exam-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .exam-button {
+      display: inline-block;
+      width: fit-content;
+      padding: 11px 19px;
+      background: var(--primary);
+      color: #071426;
+      font-weight: bold;
+      border-radius: 9px;
+      text-decoration: none;
+    }
+
+    .exam-button:hover {
+      opacity: .85;
+    }
+
+    .status {
+      display: inline-block;
+      width: fit-content;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .5px;
+    }
+
+    .available {
+      color: #80f0b0;
+      background: rgba(30, 180, 100, .13);
+      border: 1px solid rgba(30, 180, 100, .35);
+    }
+
+    .coming {
+      color: #ffd27a;
+      background: rgba(220, 160, 40, .12);
+      border: 1px solid rgba(220, 160, 40, .3);
+    }
+
+    .library-note {
+      color: var(--muted);
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="exam-header">
+    <a class="back-link" href="../index.html">← Back to Home</a>
+    <div class="brand">FALMEX<span>.</span></div>
+    <p>UNIVERSITY EXAMINATION CENTER</p>
+  </header>
+
+  <main class="library-container">
+    <h1>Exam Library</h1>
+    <p class="library-intro">
+      Select your course and prepare for your university examinations.
+      Practice, evaluate your knowledge and improve your results.
+    </p>
+
+    <section class="exam-grid">
+
+      <article class="exam-card">
+        <div class="course-number">COURSE 01 · NaRM211</div>
+        <h2>Introductory Soils</h2>
+        <p>Soil formation, physical and chemical properties, classification, fertility and soil management.</p>
+        <a class="status available" href="soil-exam.html">START EXAM →</a>
+      </article>
+
+      <article class="exam-card">
+        <div class="course-number">COURSE 02 · NaRM221</div>
+        <h2>Introduction to Ecology</h2>
+        <p>Ecological principles, populations, communities, ecosystems, energy flow and conservation.</p>
+        <a class="status available" href="ecology-exam.html">START EXAM →</a>
+      </article>
+
+      <article class="exam-card">
+        <div class="course-number">COURSE 03 · NaRM231</div>
+        <h2>General Microbiology</h2>
+        <p>Microorganisms, microbial structure, growth, metabolism and applied microbiology.</p>
+        <span class="status available">EXAM AVAILABLE</span>
+        <a class="exam-button" href="microbiology-exam.html">Open Exam →</a>
+      </article>
+
+      <article class="exam-card">
+        <div class="course-number">COURSE 04 · SNIE241</div>
+        <h2>Inclusiveness</h2>
+        <p>Inclusive education, disability, diversity, accessibility, equality and participation.</p>
+        <span class="status available">EXAM AVAILABLE</span>
+        <a class="exam-button" href="inclusiveness-exam.html">Open Exam →</a>
+      </article>
+
+      <article class="exam-card">
+        <div class="course-number">COURSE 05 · NaRM251</div>
+        <h2>Principles of Environmental Sciences</h2>
+        <p>Earth systems, natural resources, pollution, sustainability and environmental management.</p>
+        <span class="status available">EXAM AVAILABLE</span>
+        <a class="exam-button" href="environmental-science-exam.html">Open Exam →</a>
+      </article>
+
+      <article class="exam-card">
+        <div class="course-number">COURSE 06 · Stat261</div>
+        <h2>Introduction to Statistics</h2>
+        <p>Data presentation, descriptive statistics, probability, sampling and statistical inference.</p>
+        <span class="status available">EXAM AVAILABLE</span>
+        <a class="exam-button" href="statistics-exam.html">Open Exam →</a>
+      </article>
+
+      <article class="exam-card">
+        <div class="course-number">COURSE 07 · Comp271</div>
+        <h2>Computer Science and Its Application</h2>
+        <p>Computer fundamentals, hardware, software, data representation and practical applications.</p>
+        <span class="status available">EXAM AVAILABLE</span>
+        <a class="exam-button" href="computer-exam.html">Open Exam →</a>
+      </article>
+
+    </section>
+
+    <p class="library-note">
+      FALMEX ACADEMY · Learn, Practice and Succeed.<br>
+      More university examination systems are being prepared.
+    </p>
+  </main>
+</body>
+</html>

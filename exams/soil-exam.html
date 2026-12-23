@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="access-pending">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>FALMEX ACADEMY | Soil Science Final Exam</title>
+<link rel="stylesheet" href="../css/exam.css">
+
+<style>
+html.access-pending body { visibility: hidden; }
+.question-chapter { color:#6b9cff; font-weight:bold; }
+.options-list { display:grid; gap:12px; margin-top:22px; }
+.option-label {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:14px; border:1px solid #334155; border-radius:10px;
+  cursor:pointer;
+}
+.option-label:has(input:checked) {
+  border-color:#5795ff; background:rgba(50,120,255,.12);
+}
+.option-label input { margin-top:4px; }
+.final-score { font-size:42px; font-weight:800; margin:15px 0; }
+.review-item {
+  padding:16px; margin:14px 0; border:1px solid #334155;
+  border-radius:10px; overflow-wrap:anywhere;
+}
+.correct-answer { color:#22c55e; }
+.wrong-answer { color:#ef4444; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+</style>
+</head>
+
+<body>
+<header class="exam-header">
+<a href="../notes/course.html?course=soil" class="back-link">← Back to Soil Notes</a>
+<div class="brand">FALMEX <span>ACADEMY</span></div>
+<p>INTRODUCTORY SOILS | NaRM211</p>
+</header>
+
+<main class="exam-container">
+
+<section class="welcome-card" id="welcomeScreen">
+<div class="exam-icon">🌱</div>
+<h1>Soil Science Final Examination</h1>
+<p>Test your understanding of Introductory Soils Chapters 1–8.</p>
+
+<div class="exam-info">
+<div><strong>8</strong><span>Chapters</span></div>
+<div><strong>133</strong><span>Question Bank</span></div>
+<div><strong>120</strong><span>Minutes</span></div>
+</div>
+
+<label for="chapterSelect">Examination scope</label>
+<select id="chapterSelect">
+<option value="all">All Chapters</option>
+<option value="1">Chapter 1</option>
+<option value="2">Chapter 2</option>
+<option value="3">Chapter 3</option>
+<option value="4">Chapter 4</option>
+<option value="5">Chapter 5</option>
+<option value="6">Chapter 6</option>
+<option value="7">Chapter 7</option>
+<option value="8">Chapter 8</option>
+</select>
+
+<label for="questionCount">Number of questions</label>
+<select id="questionCount">
+<option value="10">10 Questions</option>
+<option value="20">20 Questions</option>
+<option value="30">30 Questions</option>
+<option value="50" selected>50 Questions</option>
+<option value="all">All Available Questions</option>
+</select>
+
+<button id="startExam" class="primary-btn">START EXAMINATION</button>
+</section>
+
+<section id="examScreen" class="exam-card hidden">
+<div class="exam-top">
+<span id="questionCounter">Question 1</span>
+<span id="timer">120:00</span>
+</div>
+
+<div class="progress-track"><div id="progressBar"></div></div>
+<div id="questionArea"></div>
+
+<div class="exam-navigation">
+<button id="previousBtn" class="secondary-btn">Previous</button>
+<button id="nextBtn" class="primary-btn">Next</button>
+<button id="submitBtn" class="submit-btn hidden">Submit Exam</button>
+</div>
+</section>
+
+<section id="resultScreen" class="result-card hidden">
+<h1>Examination Result</h1>
+<div id="scoreDisplay"></div>
+<div id="resultDetails"></div>
+<div id="answerReview"></div>
+<button id="retryBtn" class="primary-btn">Take Another Exam</button>
+</section>
+
+</main>
+
+<footer>
+<p>FALMEX ACADEMY · Learn deeply. Think scientifically. Succeed.</p>
+</footer>
+
+<script src="../js/soil-exam-questions.js"></script>
+<script src="../js/soil-exam-engine.js"></script>
+<script type="module" src="../js/course-access.js"></script>
+</body>
+</html>

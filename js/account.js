@@ -1,4 +1,5 @@
 import { auth, db } from "./firebase.js";
+
 import {
   onAuthStateChanged,
   EmailAuthProvider,
@@ -8,7 +9,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 import {
-  doc, getDoc, collection, query, where, getDocs
+  doc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const el = id => document.getElementById(id);
@@ -27,42 +29,25 @@ async function loadAccount(user) {
     const profileSnap = await getDoc(doc(db, "users", user.uid));
     const profile = profileSnap.exists() ? profileSnap.data() : {};
 
-    el("fullName").textContent = profile.fullName || user.displayName || "Not provided";
+    el("fullName").textContent =
+      profile.fullName || user.displayName || "Not provided";
     el("university").textContent = profile.university || "Not provided";
     el("department").textContent = profile.department || "Not provided";
     el("academicYear").textContent = profile.academicYear || "Not provided";
 
-    const access = await getDoc(
-      doc(db, "users", user.uid, "courseAccess", "all_courses")
-    );
-
-    if (access.exists()) {
-      el("paymentStatus").textContent =
-        "APPROVED: Lifetime access to all 7 courses is active.";
-      return;
-    }
-
-    const paymentQuery = query(
-      collection(db, "payments"),
-      where("uid", "==", user.uid)
-    );
-    const paymentSnap = await getDocs(paymentQuery);
-    const requests = paymentSnap.docs.map(d => d.data());
-
-    requests.sort((a, b) =>
-      (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
-    );
-
-    const latest = requests[0];
-
-    el("paymentStatus").textContent = latest
-      ? `Latest payment request: ${(latest.status || "unknown").toUpperCase()}. Access starts after administrator approval.`
-      : "No payment request found. Submit your one-time 100 ETB payment for all 7 courses.";
+    el("paymentStatus").textContent =
+      "FREE ACCESS ACTIVE: All 7 courses, notes and exams are available to registered students. No payment or subscription is required.";
 
   } catch (error) {
     console.error("Account loading error:", error);
+
+    el("fullName").textContent = user.displayName || "Not provided";
+    el("university").textContent = "Not available";
+    el("department").textContent = "Not available";
+    el("academicYear").textContent = "Not available";
+
     el("paymentStatus").textContent =
-      "Could not load account details. Please refresh the page.";
+      "You are signed in. All courses are free. Some profile details could not be loaded.";
   }
 }
 
@@ -71,6 +56,7 @@ onAuthStateChanged(auth, user => {
     window.location.replace("login.html");
     return;
   }
+
   loadAccount(user);
 });
 
@@ -107,7 +93,8 @@ el("changePasswordForm").addEventListener("submit", async event => {
 
   try {
     const credential = EmailAuthProvider.credential(
-      activeUser.email, current
+      activeUser.email,
+      current
     );
 
     await reauthenticateWithCredential(activeUser, credential);
@@ -126,7 +113,10 @@ el("changePasswordForm").addEventListener("submit", async event => {
       "auth/requires-recent-login": "Log out and log in again, then retry."
     };
 
-    message(errors[error.code] || "Password change failed. Check your connection.", "error");
+    message(
+      errors[error.code] || "Password change failed. Check your connection.",
+      "error"
+    );
 
   } finally {
     button.disabled = false;

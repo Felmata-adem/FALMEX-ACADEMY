@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="access-pending">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071426">
   <title>FALMEX ACADEMY | Microbiology Examination</title>
   <link rel="stylesheet" href="../css/exam.css">
+
+<style>
+html.access-pending body {
+  visibility: hidden;
+}
+</style>
+
 </head>
 <body>
   <header class="exam-header">
@@ -85,10 +92,8 @@
     <p>FALMEX ACADEMY · Learn deeply. Think scientifically. Succeed.</p>
   </footer>
 
-  <script src="../js/microbiology-extra-1.js"></script>
-  <script src="../js/microbiology-extra-2.js"></script>
-  <script src="../js/microbiology-extra-3.js"></script>
-  <script src="../js/microbiology-extra-4.js"></script>
-  <script src="../js/microbiology-exam.js"></script>
+  <script src="../js/microbiology-exam-questions.js"></script>
+  <script src="../js/microbiology-exam-engine.js"></script>
+  <script type="module" src="../js/course-access.js"></script>
 </body>
 </html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecology Final Examination | FALMEX Academy</title>
+<style>
+:root{--primary:#2563eb;--dark:#172554;--bg:#f1f5f9;--green:#15803d;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#172033}
+header{background:var(--dark);color:white;padding:20px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:21px;margin:0}
+header p{margin:6px 0 0;color:#cbd5e1}
+main{max-width:900px;margin:25px auto;padding:0 14px}
+.panel{background:white;padding:24px;border-radius:15px;box-shadow:0 4px 18px #0000000d;margin-bottom:18px}
+h2{line-height:1.5}
+label.field{display:block;font-weight:bold;margin:16px 0 7px}
+select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+button{border:0;border-radius:9px;padding:13px 19px;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--primary);color:white}
+.secondary{background:#e2e8f0;color:#172033}
+.danger{background:var(--red);color:white}
+.full{width:100%;margin-top:20px}
+.stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#timer{font-size:22px;font-weight:bold;color:var(--green)}
+.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:17px 0}
+#progressBar{height:100%;background:var(--primary);width:0;transition:width .2s}
+.question-meta{font-size:12px;color:var(--primary);font-weight:bold;letter-spacing:1px}
+.options{display:grid;gap:11px;margin-top:22px}
+.option{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #cbd5e1;border-radius:10px;cursor:pointer;line-height:1.5}
+.option.selected{border:2px solid var(--primary);background:#eff6ff}
+.option input{accent-color:var(--primary)}
+.letter{font-weight:bold;color:var(--primary)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+.nav button{flex:1}
+#scoreDisplay{font-size:52px;color:var(--primary);font-weight:bold;text-align:center}
+#resultHeading{text-align:center}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{text-align:center;background:#f1f5f9;padding:15px 7px;border-radius:10px}
+.stat strong{display:block;font-size:25px}
+.stat span{font-size:12px;color:#64748b}
+.review-item{border-top:1px solid #e2e8f0;padding:17px 0;line-height:1.6}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:520px){.panel{padding:17px}.result-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>FALMEX ACADEMY</h1>
+    <p>Course 02 · NaRM221 · Introduction to Ecology</p>
+  </div>
+  <div>Final Examination</div>
+</header>
+
+<main>
+<section id="welcomeScreen" class="panel">
+  <h2>Ecology Final Examination</h2>
+  <p>Test your understanding of ecological principles across all nine chapters.</p>
+  <p><strong>Available question bank:</strong> <span id="availableQuestions">0</span> MCQs</p>
+
+  <label class="field" for="chapterSelect">Select chapter</label>
+  <select id="chapterSelect">
+    <option value="all">All Chapters (1–9)</option>
+    <option value="1">Chapter 1</option>
+    <option value="2">Chapter 2</option>
+    <option value="3">Chapter 3</option>
+    <option value="4">Chapter 4</option>
+    <option value="5">Chapter 5</option>
+    <option value="6">Chapter 6</option>
+    <option value="7">Chapter 7</option>
+    <option value="8">Chapter 8</option>
+    <option value="9">Chapter 9</option>
+  </select>
+
+  <label class="field" for="questionCount">Number of questions</label>
+  <select id="questionCount">
+    <option value="10">10 Questions</option>
+    <option value="20">20 Questions</option>
+    <option value="30">30 Questions</option>
+    <option value="50">50 Questions</option>
+    <option value="all" selected>All Available Questions</option>
+  </select>
+
+  <p><strong>Time limit:</strong> 120 minutes</p>
+  <p>Questions are randomized. Your score and explanations appear after submission.</p>
+  <button id="startExam" class="primary full">START EXAM</button>
+</section>
+
+<section id="examScreen" class="panel" hidden>
+  <div class="stats">
+    <strong id="questionCounter">Question 1</strong>
+    <div id="timer">02:00:00</div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="questionArea"></div>
+  <div class="nav">
+    <button id="previousBtn" class="secondary">← PREVIOUS</button>
+    <button id="nextBtn" class="primary">NEXT →</button>
+  </div>
+  <button id="submitBtn" class="danger full">SUBMIT EXAM</button>
+</section>
+
+<section id="resultScreen" hidden>
+  <div class="panel">
+    <h2 id="resultHeading">Your Result</h2>
+    <div id="scoreDisplay">0%</div>
+    <div id="resultDetails" class="result-grid"></div>
+    <button id="retryBtn" class="primary full">BACK / TRY AGAIN</button>
+  </div>
+  <div class="panel">
+    <h2>Answer Review and Explanations</h2>
+    <div id="answerReview"></div>
+  </div>
+</section>
+</main>
+
+<footer>FALMEX ACADEMY · Learn deeply. Think scientifically.</footer>
+<script src="../js/ecology-exam-questions.js"></script>
+<script src="../js/ecology-exam-engine.js"></script>
+</body>
+</html>
